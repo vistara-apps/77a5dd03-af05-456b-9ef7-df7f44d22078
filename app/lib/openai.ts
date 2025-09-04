@@ -1,10 +1,17 @@
 import OpenAI from 'openai';
 
-const openai = new OpenAI({
-  apiKey: process.env.NEXT_PUBLIC_OPENROUTER_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-  dangerouslyAllowBrowser: true,
-});
+// Initialize OpenAI client with fallback for build time
+const getOpenAIClient = () => {
+  const apiKey = process.env.NEXT_PUBLIC_OPENROUTER_API_KEY || process.env.OPENAI_API_KEY || 'dummy-key-for-build';
+  
+  return new OpenAI({
+    apiKey,
+    baseURL: "https://openrouter.ai/api/v1",
+    dangerouslyAllowBrowser: true,
+  });
+};
+
+const openai = getOpenAIClient();
 
 export interface AdVariation {
   imageUrl: string;
@@ -17,6 +24,12 @@ export async function generateAdVariations(
   prompt: string = "Create engaging social media ads"
 ): Promise<AdVariation[]> {
   try {
+    // Check if we have a valid API key at runtime
+    const apiKey = process.env.NEXT_PUBLIC_OPENROUTER_API_KEY || process.env.OPENAI_API_KEY;
+    if (!apiKey || apiKey === 'dummy-key-for-build') {
+      console.warn('OpenAI API key not configured, returning mock data');
+      return generateMockVariations();
+    }
     // Generate captions using GPT
     const captionResponse = await openai.chat.completions.create({
       model: 'google/gemini-2.0-flash-001',
@@ -55,7 +68,7 @@ export async function generateAdVariations(
           size: '1024x1024',
           quality: 'standard',
         });
-        return imageResponse.data[0]?.url || '';
+        return imageResponse.data?.[0]?.url || '';
       } catch (error) {
         console.error('Image generation error:', error);
         return `https://via.placeholder.com/400x400/9966ff/ffffff?text=Ad+${Math.floor(Math.random() * 100)}`;
@@ -108,6 +121,37 @@ export async function generateAdVariations(
       },
     ];
   }
+}
+
+// Mock data generator for when API key is not available
+function generateMockVariations(): AdVariation[] {
+  return [
+    {
+      imageUrl: 'https://via.placeholder.com/400x400/9966ff/ffffff?text=Ad+1',
+      caption: '🚀 Transform your business with AI-powered growth hacking! #innovation #growth',
+      style: 'Minimalist',
+    },
+    {
+      imageUrl: 'https://via.placeholder.com/400x400/ff6b9d/ffffff?text=Ad+2',
+      caption: '✨ Unlock unlimited potential with smart automation! Ready to scale? #automation #success',
+      style: 'Vibrant',
+    },
+    {
+      imageUrl: 'https://via.placeholder.com/400x400/4ecdc4/ffffff?text=Ad+3',
+      caption: '📈 Professional-grade tools for serious entrepreneurs. Elevate your game! #professional #tools',
+      style: 'Professional',
+    },
+    {
+      imageUrl: 'https://via.placeholder.com/400x400/ffe66d/ffffff?text=Ad+4',
+      caption: '🎯 Fun meets function! Making growth hacking accessible for everyone! #fun #accessible',
+      style: 'Playful',
+    },
+    {
+      imageUrl: 'https://via.placeholder.com/400x400/a8e6cf/ffffff?text=Ad+5',
+      caption: '💎 Premium solutions for discerning professionals. Excellence delivered. #premium #luxury',
+      style: 'Elegant',
+    },
+  ];
 }
 
 export { openai };
