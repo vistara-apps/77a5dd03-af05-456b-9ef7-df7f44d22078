@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "Remix   Ai Growth Hacker",
+    "subtitle": "Built with Zara",
+    "description": "Remix   Ai Growth Hacker is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app",
+    "splashImageUrl": "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app/image.png",
+    "tagline": "Remix   Ai Growth Hacker",
+    "screenshotUrls": [
+      "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app/screenshot.png",
+      "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://77a5dd03af05456b9ef7df7f44d22078-4c3d-dznn5vjj7-vistara.vercel.app/api/webhook"
+  }
+}
