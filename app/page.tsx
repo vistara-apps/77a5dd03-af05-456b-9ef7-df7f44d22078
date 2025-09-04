@@ -122,7 +122,12 @@ export default function Home() {
                 <Identity
                   address={address}
                   className="bg-gray-100 rounded-lg px-4 py-2"
-                />
+                >
+                  <div className="flex items-center space-x-2">
+                    <div className="w-8 h-8 bg-purple-500 rounded-full"></div>
+                    <span className="text-sm font-medium">Connected</span>
+                  </div>
+                </Identity>
               </div>
             </div>
           </div>
